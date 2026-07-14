@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Navigation */
+.navigation {
+  width: 220px;
+  background: #1e293b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  gap: 32px;
+}
+
+.nav-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: #334155;
+  color: #fff;
+}
+
+.nav-user {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.nav-user button {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.app-content {
+  flex: 1;
+  padding: 32px;
+}
+
+/* Auth pages */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.auth-form {
+  background: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 340px;
+}
+
+.auth-form h2 {
+  margin-bottom: 8px;
+}
+
+.auth-form input,
+.auth-form button {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  font-size: 0.95rem;
+}
+
+.auth-form button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.auth-form p {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Dashboard */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.stat-card.income p { color: #16a34a; }
+.stat-card.expense p { color: #dc2626; }
+.stat-card.balance p { color: #2563eb; }
+
+.recent-transactions ul {
+  list-style: none;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.recent-transactions li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.recent-transactions li.income span:last-child { color: #16a34a; }
+.recent-transactions li.expense span:last-child { color: #dc2626; }
+
+/* Transactions pages */
+.page-total {
+  margin: 8px 0 20px;
+}
+
+.transactions-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+}
+
+.transaction-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: fit-content;
+}
+
+.transaction-form input,
+.transaction-form select,
+.transaction-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d0d5dd;
+  font-family: inherit;
+}
+
+.transaction-form button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transaction-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid #94a3b8;
+}
+
+.transaction-item.income { border-left-color: #16a34a; }
+.transaction-item.expense { border-left-color: #dc2626; }
+
+.transaction-meta {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.transaction-desc {
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transaction-amount.income { color: #16a34a; font-weight: 700; }
+.transaction-amount.expense { color: #dc2626; font-weight: 700; }
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.delete-btn:hover {
+  color: #dc2626;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  background: #fee2e2;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
